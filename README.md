@@ -36,6 +36,15 @@ For local development, replace the first command with:
 codex plugin marketplace add /absolute/path/to/pstack-codex
 ```
 
+## verify and build
+
+Packaging, release integrity checks (SHA-256 verification and file locking), updates, and rollbacks live in the standard-library Python CLI at [`source/pstack.py`](source/pstack.py). Run the test suite or rebuild the plugin locally with Python 3:
+
+```sh
+python3 -m unittest discover -s source/tests -v
+python3 source/pstack.py build
+```
+
 ## get started
 
 Start with [`poteto-mode`](plugins/pstack-codex/skills/poteto-mode/SKILL.md). Give it the task, the boundaries, and what you expect to observe when it works:
